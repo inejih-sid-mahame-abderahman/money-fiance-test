@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>اختبار الشخصية المالية | دليل التوازن المالي</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e0eaf4 0%, #cfdef3 100%);
+            font-family: 'Segoe UI', 'Tajawal', 'Cairo', system-ui, -apple-system, sans-serif;
+            padding: 2rem 1rem;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* main card container */
+        .test-container {
+            max-width: 820px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        /* quiz panel */
+        .quiz-card {
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 48px;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            backdrop-filter: blur(1px);
+            transition: all 0.2s ease;
+        }
+
+        .quiz-header {
+            background: #1e2f4f;
+            padding: 1.8rem 2rem;
+            text-align: center;
+        }
+
+        .quiz-header h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #ffdf8c;
+            letter-spacing: -0.3px;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .quiz-header h1 span {
+            background: #ffcd6b;
+            color: #1e2f4f;
+            font-size: 1.7rem;
+            border-radius: 60px;
+            padding: 0 14px;
+        }
+
+        .subhead {
+            color: #cddfec;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        /* progress bar */
+        .progress-area {
+            padding: 0.8rem 2rem 0 2rem;
+            background: white;
+        }
+
+        .progress-track {
+            background: #e2e8f0;
+            border-radius: 40px;
+            height: 10px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: #2c7da0;
+            width: 0%;
+            height: 100%;
+            border-radius: 40px;
+            transition: width 0.25s ease;
+        }
+
+        .q-counter {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #2c3e66;
+        }
+
+        /* question area */
+        .question-area {
+            padding: 2rem 2rem 1rem 2rem;
+        }
+
+        .question-text {
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: #0b2b3b;
+            line-height: 1.4;
+            margin-bottom: 2rem;
+            background: #f8fafc;
+            padding: 1rem 1.5rem;
+            border-radius: 32px;
+            box-shadow: inset 0 1px 3px #0001, 0 2px 4px #fff8;
+        }
+
+        /* options grid */
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 2rem;
+        }
+
+        .option {
+            background: #ffffff;
+            border: 2px solid #e2edf7;
+            border-radius: 100px;
+            padding: 0.9rem 1.5rem;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+
+        .option:hover {
+            border-color: #6c9ebf;
+            background: #f5faff;
+            transform: scale(0.99);
+        }
+
+        .option.selected {
+            background: #eef4ff;
+            border-color: #2c7da0;
+            box-shadow: 0 5px 12px rgba(44,125,160,0.15);
+        }
+
+        .option-marker {
+            width: 32px;
+            height: 32px;
+            background: #eef2f8;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: #1f4e6e;
+            margin-left: 18px;
+            font-size: 1.2rem;
+        }
+
+        .option.selected .option-marker {
+            background: #2c7da0;
+            color: white;
+        }
+
+        .option-text {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #1e2f3e;
+            line-height: 1.3;
+            flex: 1;
+        }
+
+        /* navigation */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 0.5rem 2rem 2rem 2rem;
+        }
+
+        button {
+            background: #eef3fc;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            font-family: inherit;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #1f4e6e;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        button.primary {
+            background: #1f4e6e;
+            color: white;
+            box-shadow: 0 8px 18px -6px #1f4e6e60;
+        }
+
+        button.primary:hover {
+            background: #0f3a54;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            transform: none;
+            cursor: not-allowed;
+        }
+
+        /* result panel */
+        .result-card {
+            background: white;
+            border-radius: 48px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 25px 40px -12px black;
+        }
+
+        .result-badge {
+            font-size: 3.2rem;
+            font-weight: 800;
+            padding: 0.6rem 1.2rem;
+            border-radius: 80px;
+            display: inline-block;
+            margin-bottom: 1.2rem;
+        }
+
+        .result-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin: 0.5rem 0 1rem 0;
+        }
+
+        .result-desc {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #2d3e50;
+            background: #f6f9fe;
+            padding: 1.5rem;
+            border-radius: 32px;
+            text-align: start;
+            margin: 1.5rem 0;
+        }
+
+        .score-box {
+            background: #eef2fa;
+            border-radius: 60px;
+            padding: 0.5rem 1rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 12px;
+        }
+
+        .restart-btn {
+            background: #2c7da0;
+            color: white;
+            padding: 14px 32px;
+            font-size: 1.1rem;
+            margin-top: 20px;
+            border-radius: 50px;
+            border: none;
+            font-weight: bold;
+        }
+
+        .footer-note {
+            font-size: 0.75rem;
+            text-align: center;
+            margin-top: 20px;
+            color: #2c5270;
+        }
+
+        @media (max-width: 550px) {
+            .question-text {
+                font-size: 1.3rem;
+            }
+            .option-text {
+                font-size: 0.9rem;
+            }
+            .quiz-header h1 {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="test-container" id="appRoot">
+    <!-- dynamic rendering with vue or manual JS? I'll implement with vanilla js but reactive -->
+</div>
+
+<script>
+    // ---------- QUESTIONS DATA (exactly as provided) ----------
+    const QUESTIONS = [
+        {
+            text: "١. لما تاخد هدية وتكون فلوس، بتعمل بيها ايه؟",
+            options: [
+                { text: "أ. اصرفها علىطول في حاجة انا عايزها", points: 1 },
+                { text: "ب. احوشها لحاجة أنا محتاجها", points: 4 },
+                { text: "ج. استثمرها أو تبرع بها", points: 5 },
+                { text: "د. اقسم الفلوس ما بين الصرف و التحويش و الاستثمار والتبرع", points: 2 }
+            ]
+        },
+        {
+            text: "٢. وانت بتتسوق، في الاغلب انت بتعمل كدا…",
+            options: [
+                { text: "أ. بتشتري اللي بيعجبك بغض النظر عن الجودة او السعر", points: 1 },
+                { text: "ب. بتقارن الاسعار و الجودات و بتدور على عروض و تخفيضات", points: 4 },
+                { text: "ج. بتبعد عن التسوق عمتاً غير لو في حالة الضرورة القصوى", points: 5 },
+                { text: "د. بتجهز ميزانية و قائمة تسوق و هتلتزم بيها", points: 2 }
+            ]
+        },
+        {
+            text: "٣. لما بتحدد هدف محتاج فلوس، في الاغلب تكون..",
+            options: [
+                { text: "أ. بتنساه او بتستسلم لو اخد وقت او مجهود كبير", points: 1 },
+                { text: "ب. بتركز في الهدف و بتوصل له حتى لو بتيجي على حاجات تانية كثير", points: 4 },
+                { text: "ج. بتاخد نصايح من ناس شاطرة في المجال دا و بتمشي ورا كلامهم", points: 5 },
+                { text: "د. بتحدد أهداف صغيرة و بتابع الارقام و بتدي نفسك حافظ كل ما بتوصل لهدف", points: 2 }
+            ]
+        },
+        {
+            text: "٤. لما بيبقى عندك مشكلة مادية، في الاغلب تكون…",
+            options: [
+                { text: "أ. بتطنشها و تدعي انها تروح لوحدها و بتكمل صرف عادي", points: 1 },
+                { text: "ب. بتقلل مصروفاتك و بتدور على طرق تزود دخلك", points: 4 },
+                { text: "ج. بتطلب مساعدة مادية من اهلك او صحابك", points: 5 },
+                { text: "د. بتحلل الموقف و تحاول تطلع خطة مالية تحل المشكلة", points: 2 }
+            ]
+        },
+        {
+            text: "٥. لما بتفكر في مستقبلك المادي، في الاغلب تكون…",
+            options: [
+                { text: "أ. عايش اللحظة و مش همك المستقبل", points: 1 },
+                { text: "ب. عندك خطة كاملة و محكمة عشان توصل لهدفك المادي", points: 4 },
+                { text: "ج. بتبقى متفائل ان الدنيا هتظبط لوحدها", points: 5 },
+                { text: "د. بتبقى مركز اول و متوخي الحظر عشان لو حصل اي حاجه مفاجئة", points: 2 }
+            ]
+        }
+    ];
+
+    // Personality mapping based on score ranges
+    const PERSONALITY_RANGES = [
+        { min: 5, max: 9, type: "Spender", title: "🛍️ المنفق (Spender)", description: "بتستمتع إنك تصرف الفلوس على نفسك وعلى الناس\nبتفضل تعيش اللحظة الحالية وتستمتع بالحياة\nصعب عليك تحوش فلوس أو تلتزم ببدجت معين\nالشوبينج والمشتريات بتخليك مبسوط وراضي\nممكن تواجه ضغوط مادية في آخر الشهر\nبتميل تشتري على نفسك من غير ما تخطط\nكريم ومعطي مع صحابك وأهلك حتى لو ده أثر على وضعك المادي" },
+        { min: 10, max: 14, type: "Balancer", title: "⚖️ المتوازن (Balancer)", description: "بتعمل توازن مثالي بين التوفير والصرف والاستثمار\nبتخطط للمستقبل من غير ما تحرم نفسك من الاستمتاع بالوقت الحالي\nعندك أهداف مالية واضحة وبتشتغل عليها بانتظام\nعارف امتى تصرف وامتى تحوش على حسب الأولويات\nعندك فلوس للطوارئ وخطة مالية متوسطة وطويلة المدى\nبتاخد قرارات مالية مدروسة بعد ما تدرس كل الخيارات\nقادر تتأقلم مع التغيرات المادية من غير قلق زيادة أو تهور" },
+        { min: 15, max: 19, type: "Saver", title: "💰 المدخر (Saver)", description: "بتحب تحوش فلوسك وتجمعها للمستقبل بدل ما تصرفها\nبتحس بالأمان والراحة لما يكون عندك رصيد كويس في البنك\nبتخطط لكل مصروف بعناية وبتبعد عن المشتريات اللي على نفسك\nممكن تضيع منك فرص استثمار كويسة علشان بتكون حذر زيادة عن اللزوم\nبتحط بدجت شهري محدد والتزم بيه بصرامة\nدايماً بتدور على العروض والتخفيضات قبل ما تشتري حاجة\nممكن تحس بالقلق أو التوتر لما تصرف حتى على حاجات ضرورية" },
+        { min: 20, max: 25, type: "Investor", title: "📈 المستثمر (Investor)", description: "بتبص للفلوس على إنها وسيلة للنمو وتكوين ثروة على المدى الطويل\nدايماً بتدور على فرص استثمار جديدة ومتنوعة\nمستعد تخاطر شوية (بحسبة) علشان تكسب أكتر\nبتقرا وبتتعلم عن الأسواق المالية والاستثمارات المختلفة\nبتخطط للمستقبل البعيد زي المعاش وتعليم العيال\nفاهم قيمة إنك يكون عندك مصادر دخل واستثمارات متنوعة\nساعات بتهمل تستمتع بالوقت الحالي علشان مركز على المستقبل" }
+    ];
+
+    // Vue-like but pure JS state management
+    let currentQuestionIndex = 0;
+    let answers = new Array(QUESTIONS.length).fill(null);   // store points per question
+    let selectedOptionLocal = null;   // for current question UI
+
+    // DOM elements
+    const appRoot = document.getElementById('appRoot');
+
+    function render() {
+        const allAnswered = answers.every(a => a !== null);
+        if (allAnswered && answers.length === QUESTIONS.length) {
+            // show final result
+            const totalScore = answers.reduce((sum, pts) => sum + pts, 0);
+            const personality = getPersonalityByScore(totalScore);
+            renderResult(totalScore, personality);
+        } else {
+            renderQuestionnaire();
+        }
+    }
+
+    function getPersonalityByScore(score) {
+        for (let range of PERSONALITY_RANGES) {
+            if (score >= range.min && score <= range.max) {
+                return range;
+            }
+        }
+        // fallback
+        return PERSONALITY_RANGES[1];
+    }
+
+    function renderQuestionnaire() {
+        const q = QUESTIONS[currentQuestionIndex];
+        const currentPoints = answers[currentQuestionIndex];
+        // find which option is selected for this question (if any)
+        let selectedIdx = -1;
+        if (currentPoints !== null) {
+            selectedIdx = q.options.findIndex(opt => opt.points === currentPoints);
+        }
+
+        const optionsHtml = q.options.map((opt, idx) => {
+            const isSelected = (selectedIdx === idx);
+            const markerLetter = opt.text.charAt(0); // أ, ب, ج, د
+            return `
+                <div class="option ${isSelected ? 'selected' : ''}" data-opt-index="${idx}">
+                    <div class="option-marker">${markerLetter}</div>
+                    <div class="option-text">${escapeHtml(opt.text)}</div>
+                </div>
+            `;
+        }).join('');
+
+        const progressPercent = ((currentQuestionIndex) / QUESTIONS.length) * 100;
+
+        const html = `
+            <div class="quiz-card">
+                <div class="quiz-header">
+                    <h1>
+                        <span>💰</span> اختبار الشخصية المالية <span>📊</span>
+                    </h1>
+                    <div class="subhead">اكتشف نمطك المالي الحقيقي</div>
+                </div>
+                <div class="progress-area">
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width: ${progressPercent}%;"></div>
+                    </div>
+                    <div class="q-counter">
+                        <span>السؤال ${currentQuestionIndex+1} من ${QUESTIONS.length}</span>
+                        <span>${answers.filter(a => a !== null).length} تم الإجابة</span>
+                    </div>
+                </div>
+                <div class="question-area">
+                    <div class="question-text">${escapeHtml(q.text)}</div>
+                    <div class="options-grid" id="optionsGrid">
+                        ${optionsHtml}
+                    </div>
+                </div>
+                <div class="nav-buttons">
+                    <button id="prevBtn" ${currentQuestionIndex === 0 ? 'disabled' : ''}> ⟪ السابق</button>
+                    <button id="nextBtn" class="primary" ${answers[currentQuestionIndex] === null ? 'disabled' : ''}>التالي ⟫</button>
+                </div>
+                <div class="footer-note">اختر إجابة لكل سؤال لتنتقل للنتيجة النهائية</div>
+            </div>
+        `;
+
+        appRoot.innerHTML = html;
+
+        // attach option listeners
+        const optionDivs = document.querySelectorAll('.option');
+        optionDivs.forEach(optDiv => {
+            optDiv.addEventListener('click', (e) => {
+                const idx = parseInt(optDiv.dataset.optIndex);
+                const selectedPoints = q.options[idx].points;
+                // update answers array for current question
+                answers[currentQuestionIndex] = selectedPoints;
+                // re-render to show selected style and enable next
+                render();
+            });
+        });
+
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+                if (currentQuestionIndex > 0) {
+                    currentQuestionIndex--;
+                    render();
+                }
+            });
+        }
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                if (answers[currentQuestionIndex] !== null && currentQuestionIndex < QUESTIONS.length - 1) {
+                    currentQuestionIndex++;
+                    render();
+                } else if (answers[currentQuestionIndex] !== null && currentQuestionIndex === QUESTIONS.length - 1) {
+                    // if last question and answered, will automatically go to result on next render because allAnswered true
+                    // but we force re-evaluate
+                    if (answers.every(a => a !== null)) {
+                        render();  // will show result
+                    } else {
+                        // edge case just re-render
+                        render();
+                    }
+                }
+            });
+        }
+    }
+
+    function renderResult(totalScore, personality) {
+        let badgeColor = "";
+        let iconEmoji = "";
+        if (personality.type === "Spender") { badgeColor = "#f9d56e"; iconEmoji = "🛍️"; }
+        else if (personality.type === "Balancer") { badgeColor = "#88c9b9"; iconEmoji = "⚖️"; }
+        else if (personality.type === "Saver") { badgeColor = "#7f9eb5"; iconEmoji = "💰"; }
+        else { badgeColor = "#c0b9aa"; iconEmoji = "📈"; }
+        
+        const resultHtml = `
+            <div class="result-card">
+                <div style="text-align:center;">
+                    <div class="result-badge" style="background: ${badgeColor}20; color: #1e2f3e; border: 2px solid ${badgeColor};">
+                        ${personality.title.split(' ')[0]} ${iconEmoji}
+                    </div>
+                    <div class="result-title">${personality.title}</div>
+                    <div class="score-box">⭐ مجموع النقاط: ${totalScore} من 25 ⭐</div>
+                    <div class="result-desc">
+                        ${escapeHtml(personality.description).replace(/\n/g, '<br>')}
+                    </div>
+                    <button class="restart-btn" id="restartTest">⟳ إعادة الاختبار من البداية</button>
+                </div>
+                <div class="footer-note" style="margin-top:25px;">تحليل دقيق لشخصيتك المالية بناءً على إجاباتك</div>
+            </div>
+        `;
+        appRoot.innerHTML = resultHtml;
+        const restartBtn = document.getElementById('restartTest');
+        if (restartBtn) {
+            restartBtn.addEventListener('click', () => {
+                resetTest();
+            });
+        }
+    }
+
+    function resetTest() {
+        currentQuestionIndex = 0;
+        answers = new Array(QUESTIONS.length).fill(null);
+        selectedOptionLocal = null;
+        render();
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    // initial render
+    render();
+</script>
+</body>
+</html>
